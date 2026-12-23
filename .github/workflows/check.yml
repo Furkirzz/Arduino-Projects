@@ -1,0 +1,26 @@
+name: Arduino Uno build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: arduino/setup-arduino-cli@v2
+      - run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+          arduino-cli lib install Servo MFRC522
+      - name: Compile all four sketches for the Uno
+        run: |
+          for sketch in LedSweep JoystickServo PotentiometerServo RfidLid; do
+            arduino-cli compile --fqbn arduino:avr:uno "$sketch"
+          done

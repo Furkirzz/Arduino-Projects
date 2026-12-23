@@ -1,5 +1,7 @@
 ![Arduino Projects](docs/portfolio/cover.svg)
 
+[![Arduino Uno build](https://github.com/Furkirzz/Arduino-Projects/actions/workflows/check.yml/badge.svg)](https://github.com/Furkirzz/Arduino-Projects/actions/workflows/check.yml)
+
 # Arduino Projects
 
 Four hands-on Arduino projects with original sketches and wiring diagrams. Open a folder, check the wiring and load its matching `.ino` file in Arduino IDE.
